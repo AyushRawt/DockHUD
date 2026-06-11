@@ -212,7 +212,3 @@ npm run package
 Distributed under the MIT License. See [LICENSE](file:///c:/Users/pr094/OneDrive/Desktop/Docker/drm-desktop/LICENSE) for more information.
 
 ---
-
-<p align="center">
-  Made with ❤️ by <b>Ayush Rawat</b>
-</p>
