@@ -1,0 +1,62 @@
+{
+  "containers": [
+    {
+      "id": "mock-container-1",
+      "name": "web-api",
+      "image": "node:18-alpine",
+      "state": "running",
+      "status": "Up 5 minutes",
+      "limits": {
+        "cpuCores": 1.5,
+        "memoryMb": 512
+      }
+    },
+    {
+      "id": "mock-container-2",
+      "name": "postgres",
+      "image": "postgres:15",
+      "state": "running",
+      "status": "Up 23 minutes",
+      "limits": {
+        "cpuCores": 2,
+        "memoryMb": 2048
+      }
+    }
+  ],
+  "stats": {
+    "mock-container-1": [
+      {
+        "metrics": {
+          "cpuPercent": 18.2,
+          "memoryUsageBytes": 214748364,
+          "memoryLimitBytes": 536870912,
+          "network": {
+            "rxBytesPerSecond": 178432,
+            "txBytesPerSecond": 20480
+          },
+          "blockIO": {
+            "readBytesPerSecond": 4096,
+            "writeBytesPerSecond": 2048
+          }
+        }
+      }
+    ],
+    "mock-container-2": [
+      {
+        "metrics": {
+          "cpuPercent": 9.4,
+          "memoryUsageBytes": 3221225472,
+          "memoryLimitBytes": 4294967296,
+          "network": {
+            "rxBytesPerSecond": 98304,
+            "txBytesPerSecond": 65536
+          },
+          "blockIO": {
+            "readBytesPerSecond": 8192,
+            "writeBytesPerSecond": 16384
+          }
+        }
+      }
+    ]
+  }
+}

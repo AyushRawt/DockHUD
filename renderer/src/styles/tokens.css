@@ -1,0 +1,56 @@
+:root {
+  --bg: #0b1220;
+  --surface: rgba(255, 255, 255, 0.03);
+  --surface-2: rgba(255, 255, 255, 0.05);
+  --line: rgba(255, 255, 255, 0.06);
+  --muted: #8a93a5;
+  --text: #e8edf5;
+  --accent: #5b8def;
+  --accent-2: #7d6bdb;
+  --success: #3fbf91;
+  --danger: #ef5a5a;
+  --warning: #e4a942;
+
+  --radius: 14px;
+  --space-1: 8px;
+  --space-2: 12px;
+  --space-3: 16px;
+  --space-4: 20px;
+  --space-5: 24px;
+
+  --h1: 22px;
+  --h2: 16px;
+  --value: 20px;
+  --body: 13px;
+  --label: 11px;
+
+  --transition-base: 180ms ease;
+  --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.4);
+  --shadow-panel: 0 16px 40px rgba(0, 0, 0, 0.45);
+  --text-primary: var(--text);
+  --text-secondary: rgba(232, 237, 245, 0.72);
+  --text-muted: var(--muted);
+  --primary-blue: var(--accent);
+  --primary-purple: var(--accent-2);
+  --primary-teal: #51b5c7;
+  --success-green: var(--success);
+  --warning-orange: var(--warning);
+  --danger-red: var(--danger);
+  --bg-primary: var(--bg);
+  --bg-elevated: var(--surface-2);
+  --bg-card: var(--surface);
+  --bg-card-hover: rgba(255, 255, 255, 0.06);
+  --border-subtle: var(--line);
+  --border-glass: var(--line);
+  --border-focus: rgba(91, 141, 239, 0.45);
+  --radius-sm: 10px;
+  --radius-md: var(--radius);
+  --radius-lg: 18px;
+  --space-xxs: 4px;
+  --space-xs: var(--space-1);
+  --space-sm: var(--space-3);
+  --space-md: var(--space-5);
+  --space-lg: 32px;
+  --space-xl: 48px;
+}

@@ -1,0 +1,37 @@
+{
+  "appId": "com.example.drmdesktop",
+  "productName": "Docker Resource Monitor",
+  "directories": {
+    "output": "dist",
+    "buildResources": "build/resources"
+  },
+  "files": [
+    "main/**/*",
+    "renderer/dist/**/*",
+    "package.json"
+  ],
+  "asarUnpack": [
+    "node_modules/dockerode/**"
+  ],
+  "mac": {
+    "target": ["dmg", "zip"],
+    "category": "public.app-category.developer-tools",
+    "icon": "build/resources/icon.icns"
+  },
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      }
+    ],
+    "artifactName": "drm-desktop-${version}-setup.${ext}",
+    "icon": "build/resources/icon.ico"
+  },
+  "linux": {
+    "target": ["AppImage", "deb"],
+    "category": "Utility",
+    "icon": "build/resources/icon.png"
+  },
+  "publish": null
+}

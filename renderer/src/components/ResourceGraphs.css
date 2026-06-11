@@ -1,0 +1,46 @@
+.graphs-grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.graph-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.graph-title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(203, 213, 225, 0.85);
+}
+
+.graph-card {
+  height: 200px;
+  padding: 16px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  box-shadow:
+    0 22px 48px rgba(8, 10, 26, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.graph-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(59, 130, 246, 0.28);
+  box-shadow:
+    0 30px 60px rgba(8, 10, 26, 0.55),
+    0 0 24px rgba(59, 130, 246, 0.2);
+}
+
+.graph-card canvas {
+  width: 100% !important;
+  height: 100% !important;
+}

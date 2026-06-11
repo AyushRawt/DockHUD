@@ -1,0 +1,42 @@
+:root {
+  color-scheme: light;
+  --bg-shell: linear-gradient(135deg, #f8fbff 0%, #eef2ff 45%, #ffffff 100%);
+  --bg-highlight: radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.18), transparent 65%),
+    radial-gradient(circle at 80% 0%, rgba(14, 165, 233, 0.16), transparent 60%);
+  --surface: #ffffff;
+  --surface-soft: rgba(255, 255, 255, 0.78);
+  --surface-muted: rgba(248, 250, 255, 0.85);
+  --text-strong: #0f172a;
+  --text-subtle: #475569;
+  --text-muted: #6b7280;
+  --muted: #6b7280;
+  --accent: #6366f1;
+  --accent-2: #0ea5e9;
+  --accent-3: #ec4899;
+  --success: #10b981;
+  --danger: #ef4444;
+  --border: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.14);
+  --glass: rgba(255, 255, 255, 0.68);
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --space-4: 1rem;
+  --shadow-card: 0 24px 48px rgba(99, 102, 241, 0.12);
+  --shadow-soft: 0 36px 70px rgba(14, 165, 233, 0.14);
+  --transition-base: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: light;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
