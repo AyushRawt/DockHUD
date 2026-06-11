@@ -1,4 +1,4 @@
-# 🐳 Docker Resource Monitor (DRM)
+# 🐳 DockHUD
 
 A beautiful, real-time Docker container monitoring desktop application built with Electron, React, and TypeScript.
 
@@ -25,8 +25,8 @@ A beautiful, real-time Docker container monitoring desktop application built wit
 
 ### Installation
 ```bash
-git clone https://github.com/yourusername/docker-resource-monitor.git
-cd docker-resource-monitor
+git clone https://github.com/AyushRawt/DockHUD.git
+cd DockHUD
 npm install
 cd renderer && npm install && cd ..
 ```

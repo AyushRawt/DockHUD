@@ -1,17 +1,17 @@
 {
-  "name": "docker-resource-monitor",
+  "name": "dockhud",
   "version": "0.1.0",
   "description": "A beautiful, real-time Docker container monitoring desktop application",
   "author": "Ayush Rawat your.email@example.com",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/yourusername/docker-resource-monitor.git"
+    "url": "https://github.com/AyushRawt/DockHUD.git"
   },
   "bugs": {
-    "url": "https://github.com/yourusername/docker-resource-monitor/issues"
+    "url": "https://github.com/AyushRawt/DockHUD/issues"
   },
-  "homepage": "https://github.com/yourusername/docker-resource-monitor#readme",
+  "homepage": "https://github.com/AyushRawt/DockHUD#readme",
   "keywords": [
     "docker",
     "monitoring",
