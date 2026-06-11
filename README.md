@@ -1,200 +1,218 @@
 # 🐳 DockHUD
 
-A beautiful, real-time Docker container monitoring desktop application built with Electron, React, and TypeScript.
+[![GitHub license](https://img.shields.io/github/license/AyushRawt/DockHUD?style=for-the-badge&color=blue)](https://github.com/AyushRawt/DockHUD/blob/main/LICENSE)
+[![Node.js Version](https://img.shields.io/badge/node-%3E%3D18.0.0-green?style=for-the-badge&logo=node.js)](https://nodejs.org/)
+[![Electron Version](https://img.shields.io/badge/electron-v30.5.1-47848F?style=for-the-badge&logo=electron)](https://www.electronjs.org/)
+[![Platform Support](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey?style=for-the-badge)](https://github.com/AyushRawt/DockHUD)
 
-## ✨ Features
-- 🎨 **Glassmorphic UI** – Modern design with layered blur effects and responsive layouts
-- 📊 **Real-time Metrics** – CPU, memory, network, and block I/O refreshed every second
-- 📈 **Sparkline Charts** – Trend indicators that visualize health at a glance
-- 🔔 **Smart Alerts** – Configurable thresholds with native OS notifications
-- ⌨️ **Keyboard Shortcuts** – Cmd/Ctrl+R refresh, Cmd/Ctrl+F search, Escape to close panels
-- 🔄 **Auto-refresh** – Live streaming stats with fallbacks to polling if needed
-- 🎭 **Mock Mode** – Full-featured development mode when Docker isn’t available
-- 🌐 **Cross-platform** – Windows, macOS, and Linux builds via electron-builder
-- ♿ **Accessible** – WCAG 2.1 AA-friendly with keyboard navigation and ARIA labels
-
-## 🎬 Demo
-**With Docker Running** – Displays live containers, sparklines, interactive detail charts, and actionable controls.
-
-**Without Docker (Mock Mode)** – Uses bundled sample data to showcase the UI for demos or design reviews.
-
-## 🚀 Quick Start
-### Prerequisites
-- Node.js 18+ and npm 9+
-- Docker Desktop *(optional – runs in mock mode without it)*
-
-### Installation
-```bash
-git clone https://github.com/AyushRawt/DockHUD.git
-cd DockHUD
-npm install
-cd renderer && npm install && cd ..
-```
-
-### Run in development
-```bash
-npm run dev
-```
-
-### Build for production
-```bash
-npm run package
-```
-
-## 📖 Usage
-### Development Mode
-**With Docker:**
-```bash
-npm run dev
-# Dashboard shows real Docker containers with live metrics
-```
-
-**Without Docker (Mock Mode):**
-```bash
-# main/dockerService.js uses mock mode when DRM_MOCK=true or --mock flag is passed
-npm run dev
-# Dashboard shows sample containers with animated metrics
-```
-
-**Browser Mode:**
-```bash
-cd renderer
-npm run dev
-# Open http://localhost:5173 for UI-only testing
-```
-
-### Keyboard Shortcuts
-- Cmd/Ctrl + R – Refresh containers
-- Cmd/Ctrl + F – Focus search box
-- Escape – Close detail panel or clear search
-
-### Container Actions
-- **View Details** – Click any container card for metrics, limits, and logs tabs
-- **Restart** – Triggered via action button on card hover
-- **Logs** – Stubbed for future release (coming soon)
-- **Terminal** – Stubbed for future release (coming soon)
-
-## 🏗️ Architecture
-```
-
-├── main/                      # Electron main process
-│   ├── main.js               # App entry point
-│   ├── preload.js            # IPC bridge
-│   ├── dockerService.js      # Docker API integration
-│   ├── ipcHandlers.js        # IPC channel handlers
-│   └── mock-data/
-│       └── containers.json   # Mock data
-│
-├── renderer/                  # React frontend
-│   ├── src/
-│   │   ├── App.tsx           # Main component
-│   │   ├── components/       # UI components
-│   │   ├── hooks/            # Custom hooks
-│   │   ├── styles/           # Global styles & tokens
-│   │   └── types/            # TypeScript types
-│   ├── index.html
-│   └── vite.config.js
-│
-└── build/
-		└── electron-builder.config.json
-```
-
-### Tech Stack
-- **Frontend:** React 18, TypeScript, Vite, Chart.js, Tailwind-inspired CSS tokens
-- **Backend:** Electron 30, Dockerode, electron-store
-- **Development:** ESLint, TypeScript ESLint, Jest, Concurrently
-
-## 🔧 Configuration
-### Alert Thresholds
-Edit `main/ipcHandlers.js`:
-```javascript
-let alertConfig = {
-	cpu: 80,         // CPU threshold (%)
-	memory: 75,      // Memory threshold (%)
-	durationSec: 10, // Sustained duration
-	samplesRequired: 3 // Consecutive samples
-};
-```
-
-### Refresh Rate
-Also in `main/ipcHandlers.js`:
-```javascript
-// Throttle stats updates (default: 400ms minimum)
-if (now - subscriber.lastEmit < 400) {
-	continue;
-}
-```
-
-## 📦 Building & Distribution
-```bash
-npm run package
-```
-Outputs include:
-- Windows installer: `dist/drm-desktop-0.1.0-setup.exe`
-- macOS DMG: `dist/Docker Resource Monitor.dmg`
-- Linux packages: `dist/drm-desktop_0.1.0_amd64.deb` (and others per config)
-
-### Code Signing (optional)
-Add to `build/electron-builder.config.json`:
-
-**Windows:**
-```json
-"win": {
-	"certificateFile": "path/to/cert.pfx",
-	"certificatePassword": "password"
-}
-```
-
-**macOS:**
-```json
-"mac": {
-	"identity": "Developer ID Application: Your Name (TEAM_ID)"
-}
-```
-
-## 🧪 Testing
-```bash
-# Type checking
-cd renderer && npm run type-check
-
-# Unit tests
-npm test
-
-# Lint
-cd renderer && npm run lint
-```
-
-## 🤝 Contributing
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-## 📝 License
-This project is licensed under the MIT License – see [`LICENSE`](./LICENSE) for details.
-
-## 🙏 Acknowledgments
-- Docker for the container platform powering the ecosystem
-- Electron for the cross-platform desktop runtime
-- React community for powerful UI tooling
-
-## 📧 Contact
-- **Author:** Ayush Rawat
-- **Email:** your.email@example.com
-- **GitHub:** [@yourusername](https://github.com/yourusername)
-
-## 🗺️ Roadmap
-- Container logs viewer
-- Interactive terminal access
-- Docker image management
-- Docker Compose support
-- Historical metrics (24h/7d/30d)
-- Export metrics to CSV
-- Dark/Light theme toggle
-- Multi-language support
-- Auto-updater integration
+A beautiful, real-time Docker container monitoring desktop application built with Electron, React, and TypeScript. Featuring a premium glassmorphic UI, live streaming metrics, and seamless cross-platform support.
 
 ---
 
-Made with ❤️ by Ayush Rawat
+## 📖 Table of Contents
+* [✨ Features](#-features)
+* [🎬 Demo Modes](#-demo-modes)
+* [🚀 Quick Start](#-quick-start)
+* [🏗️ Architecture](#%EF%B8%8F-architecture)
+* [⌨️ Keyboard Shortcuts](#%EF%B8%8F-keyboard-shortcuts)
+* [🔧 Configuration](#-configuration)
+* [🧪 Testing & Quality](#-testing--quality)
+* [📦 Building & Distribution](#-building--distribution)
+* [🤝 Contributing](#-contributing)
+* [📝 License](#-license)
+
+---
+
+## ✨ Features
+
+| Category | Feature | Description |
+|---|---|---|
+| 🎨 **UI/UX** | **Glassmorphic UI** | Modern dashboard design with layered blur effects, vibrant dark modes, and responsive grids. |
+| 📊 **Telemetry** | **Real-time Metrics** | Streams CPU, memory, network, and block I/O statistics updated every second. |
+| 📈 **Charts** | **Sparkline Charts** | Lightweight, animated trend indicators to visualize container health at a glance. |
+| 🔔 **Alerts** | **Smart Notifications** | Triggers system-native OS notifications when user-configured threshold limits are exceeded. |
+| ⌨️ **UX** | **Keyboard Shortcuts** | Refresh logs, focus search inputs, or dismiss panels instantly with specialized hotkeys. |
+| 🔄 **Streaming** | **Auto-refresh** | Employs live IPC event streams with polling fallback mechanisms to preserve reliability. |
+| 🎭 **DevOps** | **Mock Mode** | Run with full-featured simulated metrics if Docker is not installed or active. |
+| ♿ **A11y** | **Accessibility** | Built with full keyboard navigation support, tab-stops, and ARIA labels. |
+
+---
+
+## 🎬 Demo Modes
+
+* **Live Mode (Docker Running):** Queries your local Docker daemon to render real containers, control states, and stream real-time utilization graphs.
+* **Mock Mode (Docker Offline):** Automatically switches to mock telemetry with realistic animated graphs to showcase features for design reviews, demos, or offline development.
+
+---
+
+## 🚀 Quick Start
+
+### Prerequisites
+* **Node.js:** `>= 18.0.0`
+* **npm:** `>= 9.0.0`
+* **Docker Desktop:** (Optional — the app launches in mock mode automatically if Docker is offline)
+
+### Installation & Setup
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/AyushRawt/DockHUD.git
+   cd DockHUD
+   ```
+
+2. **Install root dependencies:**
+   ```bash
+   npm install
+   ```
+
+3. **Install frontend dependencies:**
+   ```bash
+   cd renderer
+   npm install
+   cd ..
+   ```
+
+### Running Locally
+
+* **Run in Development Mode:**
+  Runs the React Vite frontend and Electron main process concurrently:
+  ```bash
+  npm run dev
+  ```
+
+* **Run UI-only (Browser Mode):**
+  Useful for frontend design, custom styling, or mock layout prototyping:
+  ```bash
+  cd renderer
+  npm run dev
+  # Open http://localhost:5173 in your browser
+  ```
+
+---
+
+## 🏗️ Architecture
+
+```text
+DockHUD/
+├── main/                       # Electron Main Process (System-Level)
+│   ├── main.js                 # App lifecycle entry point
+│   ├── preload.js              # Secure IPC bridge (contextIsolation)
+│   ├── dockerService.js        # Dockerode API integrations & streams
+│   ├── ipcHandlers.js          # IPC registration, settings, alerts
+│   └── mock-data/
+│       └── containers.json     # Mock database fallback
+│
+├── renderer/                   # React Frontend (User Interface)
+│   ├── src/
+│   │   ├── App.tsx             # Application state coordinator
+│   │   ├── components/         # Dashboard & widget components
+│   │   ├── hooks/              # Custom React hooks (shortcuts, events)
+│   │   ├── styles/             # Global design tokens & CSS system
+│   │   └── types/              # Static TypeScript type contracts
+│   ├── index.html              # HTML shell template
+│   └── vite.config.js          # Vite configurations
+│
+└── build/                      # Build configurations & icons
+    └── electron-builder.config.json
+```
+
+### 🛠️ Technical Stack
+* **Frontend:** React 18, TypeScript, Vite, Chart.js
+* **Backend:** Electron 30, Dockerode, electron-store
+* **Automation:** Jest, ESLint, concurrently, wait-on
+
+---
+
+## ⌨️ Keyboard Shortcuts
+
+| Shortcut | Action | Description |
+|---|---|---|
+| `Cmd/Ctrl + R` | **Refresh** | Refreshes the list of containers and pulls latest states. |
+| `Cmd/Ctrl + F` | **Search** | Automatically focuses the container search bar. |
+| `Escape` | **Dismiss** | Closes detail panels or clears the active search field. |
+
+---
+
+## 🔧 Configuration
+
+### Alert Thresholds
+You can fine-tune alert thresholds inside [ipcHandlers.js](file:///c:/Users/pr094/OneDrive/Desktop/Docker/drm-desktop/main/ipcHandlers.js):
+```javascript
+let alertConfig = {
+  cpu: 80,            // Alert when CPU usage exceeds 80%
+  memory: 75,         // Alert when Memory usage exceeds 75%
+  durationSec: 10,    // Threshold duration before alerting
+  samplesRequired: 3  // Consecutive reading samples required
+};
+```
+
+### Refresh Rate Limiting
+To prevent process throttling, rate limiting is configured in the IPC stream loop (defaults to `400ms` updates):
+```javascript
+if (now - subscriber.lastEmit < 400) {
+  continue;
+}
+```
+
+---
+
+## 🧪 Testing & Quality
+
+Verify system integrity and code quality with the following commands:
+
+* **Unit Testing:**
+  Runs the Jest suite covering math formulas and delta calculations:
+  ```bash
+  npm test
+  ```
+
+* **TypeScript Compilation:**
+  Type checks the entire React TypeScript codebase:
+  ```bash
+  cd renderer
+  npm run type-check
+  ```
+
+* **Linter:**
+  Scans files for syntax and styling guidelines using ESLint:
+  ```bash
+  cd renderer
+  npm run lint
+  ```
+
+---
+
+## 📦 Building & Distribution
+
+Generate production-ready, distributable desktop applications:
+
+```bash
+npm run package
+```
+
+### Outputs (Output path: `dist/`)
+* **Windows:** `.exe` installer (via electron-builder)
+* **macOS:** `.dmg` installer (Apple Silicon/Intel architectures)
+* **Linux:** `.deb`, `.AppImage`, and `.snap` binaries
+
+---
+
+## 🤝 Contributing
+
+1. **Fork** the repository.
+2. Create a clean feature branch: `git checkout -b feature/amazing-feature`.
+3. Commit your edits: `git commit -m 'Add some amazing feature'`.
+4. Push to your branch: `git push origin feature/amazing-feature`.
+5. Open a **Pull Request** detailing your modifications.
+
+---
+
+## 📝 License
+
+Distributed under the MIT License. See [LICENSE](file:///c:/Users/pr094/OneDrive/Desktop/Docker/drm-desktop/LICENSE) for more information.
+
+---
+
+<p align="center">
+  Made with ❤️ by <b>Ayush Rawat</b>
+</p>
